@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VOIDREACH</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="game-canvas"></canvas>
+
+  <div id="hud" class="hidden">
+    <div id="vitals">
+      <div class="bar shield-bar"><div class="bar-fill" id="shield-fill"></div></div>
+      <div class="bar health-bar"><div class="bar-fill" id="health-fill"></div></div>
+    </div>
+
+    <div id="xp-bar">
+      <div id="xp-fill"></div>
+      <span id="level-label">LVL 1</span>
+    </div>
+
+    <div id="dash-indicator" class="ready">DASH</div>
+
+    <div id="weapon-panel">
+      <div id="weapon-name">—</div>
+      <div id="weapon-meta">
+        <span id="weapon-element"></span>
+        <span id="ammo-counter">0 / 0</span>
+      </div>
+    </div>
+
+    <div id="top-right-panel">
+      <div class="stat-row"><span class="stat-label">POWER</span><span id="power-level">0</span></div>
+      <div class="stat-row"><span class="stat-label">WAVE</span><span id="wave-counter">1</span></div>
+      <div class="stat-row"><span class="stat-label">KILLS</span><span id="kill-counter">0</span></div>
+      <div class="stat-row"><span class="stat-label">SCRIP</span><span id="scrip-counter">0</span></div>
+    </div>
+
+    <div id="wave-banner"></div>
+    <div id="toast-container"></div>
+    <div id="hint-bar">WASD move · Mouse aim/shoot · R reload · 1 2 3 swap weapon · SPACE dash · I inventory</div>
+  </div>
+
+  <div id="inventory-screen" class="hidden">
+    <div class="panel">
+      <h2>LOADOUT</h2>
+      <div id="equip-slots"></div>
+      <h3>VAULT</h3>
+      <div id="vault-grid"></div>
+      <div id="item-detail"></div>
+      <button id="close-inventory">CLOSE (I)</button>
+    </div>
+  </div>
+
+  <div id="start-screen">
+    <div class="panel center">
+      <h1>VOIDREACH</h1>
+      <p class="subtitle">a browser looter shooter</p>
+      <p class="desc">Fight off Vrekk swarms in the Reach. Collect weapons, chase rarity, push your Power Level as far as the waves will let you.</p>
+      <button id="start-button">START</button>
+      <p class="controls">WASD move · Mouse aim/shoot · R reload · 1/2/3 swap weapon · SPACE dash · I inventory</p>
+    </div>
+  </div>
+
+  <div id="gameover-screen" class="hidden">
+    <div class="panel center">
+      <h1>YOU FELL</h1>
+      <div id="gameover-stats"></div>
+      <button id="restart-button">TRY AGAIN</button>
+    </div>
+  </div>
+
+  <script src="src/utils.js"></script>
+  <script src="src/input.js"></script>
+  <script src="src/items.js"></script>
+  <script src="src/entities.js"></script>
+  <script src="src/waves.js"></script>
+  <script src="src/ui.js"></script>
+  <script src="src/game.js"></script>
+  <script src="src/main.js"></script>
+</body>
+</html>
